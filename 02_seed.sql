@@ -2,6 +2,11 @@
 -- Dados de exemplo (fictícios) para o banco helpdesk
 USE helpdesk;
 
+-- ERROS DOCUMENTADOS NOS DADOS DE USUÁRIOS:
+-- (E3) Lucyna Kushinada: setor digitado como 'Comtabilidade' (o certo é 'Contabilidade').
+--      Uma consulta WHERE setor = 'Contabilidade' não encontra essa usuária.
+-- (E4) 'Panam Palmer ' tem um espaço no final do nome.
+--      Uma consulta WHERE nome = 'Panam Palmer' não encontra o registro.
 insert into usuarios (nome, email, setor) values
 ('Johnny Silverhand',	'johnny.silverhand@arasaka.com',	'Financeiro'),
 ('David Martinez',	'david.martinez@arasaka.com',	'Financeiro'),
