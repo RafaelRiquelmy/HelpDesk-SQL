@@ -65,7 +65,6 @@ O projeto mantém de propósito alguns erros, para mostrar como foram identifica
 | ID | Arquivo | Erro | Efeito | Como foi detectado | Correção |
 | --- | --- | --- | --- | --- | --- |
 | E1 | `03_queries.sql` | Falta a linha `USE helpdesk;` no início | Numa sessão nova, a primeira consulta falha com o erro 1046 (No database selected) | Execução numa sessão nova | Adicionar `USE helpdesk;` no topo do arquivo |
-| E2 | `04_views.sql` | Os comentários dos `CALL` citam os técnicos errados | O código funciona, mas a documentação engana quem lê: o técnico 1 é Rache Bartmoss e o técnico 5 é Song So Mi | Revisão do código comparando com o `02_seed.sql` | Corrigir os nomes nos comentários |
 | E3 | `02_seed.sql` | Setor digitado como `Comtabilidade` | `WHERE setor = 'Contabilidade'` não encontra a usuária Lucyna Kushinada | Teste DQ7 | Corrigir para `Contabilidade` |
 | E4 | `02_seed.sql` | Espaço no final de `'Panam Palmer '` | `WHERE nome = 'Panam Palmer'` pode não encontrar o registro | Teste DQ8 | Remover o espaço, ou usar `TRIM()` |
 | E5 | `02_seed.sql` | Chamado "Antivírus desatualizado" resolvido antes de ser aberto | Tempo de resolução negativo, que distorce a média de Software | Teste DQ1 | Corrigir a data de resolução |

@@ -39,12 +39,8 @@ END $$
 
 DELIMITER ;
 
--- ERRO DOCUMENTADO (E2): os comentários das duas linhas abaixo citam os técnicos errados.
--- Pelo 02_seed.sql, o técnico 1 é Rache Bartmoss (Hanako Arasaka é o 4)
--- e o técnico 5 é Song So Mi, a técnica inativa (Alt Cunningham é a 2).
--- Os comandos funcionam; só os comentários estão errados.
-CALL chamados_do_tecnico(1);  -- chamados da Hanako Arasaka
-CALL chamados_do_tecnico(5);  -- Alt Cunningham: resultado vazio
+CALL chamados_do_tecnico(1);  -- chamados da Rache Bartmoss
+CALL chamados_do_tecnico(5);  -- Song So Mi: resultado vazio
 
 -- Trigger: preenche resolvido_em quando o chamado é resolvido
 DROP TRIGGER IF EXISTS trg_preenche_resolvido_em;

@@ -53,7 +53,7 @@ INSERT INTO chamados
 ('Liberar acesso ao sistema de RH',     9, NULL, 4, 'Media', 'Aberto',      '2026-12-07 08:20:00', NULL),
 
 -- ATENÇÃO: as 3 linhas abaixo têm erros PROPOSITAIS.
--- Elas existem para serem encontradas no Passo 7 (qualidade de dados).
+-- Elas existem para serem encontradas no 05_data_quality.sql (qualidade de dados).
 ('Antivírus desatualizado',             5, 3, 3, 'Baixa',   'Resolvido',    '2026-12-03 10:00:00', '2026-12-02 09:00:00'),
 ('Mouse sem fio sem resposta',          8, 1, 1, 'Baixa',   'Resolvido',    '2026-12-04 15:00:00', NULL),
 ('Ramal telefônico mudo',              10, NULL, 2, 'Media', 'Em andamento', '2026-12-06 13:00:00', NULL);
