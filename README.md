@@ -10,7 +10,6 @@ Projeto criado para praticar SQL, unindo experiência em Suporte Técnico com es
 - Git e GitHub
 
 ## Estrutura do banco
-<!-- Salve o diagrama do banco como diagrama.png na raiz do projeto -->
 ![Diagrama do banco](diagrama.png)
 
 - **usuarios**: quem abre os chamados
@@ -53,11 +52,84 @@ O arquivo `05_data_quality.sql` tem 8 testes. Cada um procura uma situação que
 
 Os testes que falham encontraram exatamente os erros listados em "Erros documentados".
 
-<!-- Cole aqui o print do relatório consolidado: ![Relatório de testes](img/relatorio-testes.png) -->
+Resultado do relatório consolidado, no final do arquivo:
+
+```text
+teste                              falhas  resultado
+DQ1 resolvido antes de abrir            1  FALHOU
+DQ2 resolvido sem data                  1  FALHOU
+DQ3 em andamento sem técnico            1  FALHOU
+DQ4 aberto com data de resolução        0  PASSOU
+DQ5 técnico inativo com pendente        0  PASSOU
+DQ6 e-mail sem @                        0  PASSOU
+DQ7 setor inválido                      1  FALHOU
+DQ8 nome com espaço sobrando            1  FALHOU
+```
 
 ## Exemplos de consultas
-<!-- Cole aqui 2 ou 3 consultas do 03_queries.sql com o print do resultado.
-     Sugestões: P5 (LEFT JOIN), P6 (GROUP BY com técnico sem chamados) e P11 (subconsulta). -->
+As 11 consultas estão em `03_queries.sql`. Três delas:
+
+### P5: chamados com nomes de usuário, técnico e categoria
+O `LEFT JOIN` mantém os chamados que ainda não têm técnico. A consulta retorna 20 linhas; com `INNER JOIN` no técnico, seriam só 16.
+
+```sql
+SELECT c.id,
+       c.titulo,
+       u.nome AS usuario,
+       COALESCE(t.nome, 'Sem técnico') AS tecnico,
+       cat.nome AS categoria,
+       c.status
+FROM chamados c
+INNER JOIN usuarios   u   ON c.usuario_id   = u.id
+LEFT  JOIN tecnicos   t   ON c.tecnico_id   = t.id
+INNER JOIN categorias cat ON c.categoria_id = cat.id
+ORDER BY c.id;
+```
+
+Trecho do resultado (4 das 20 linhas):
+
+| id | titulo | usuario | tecnico | categoria | status |
+| --- | --- | --- | --- | --- | --- |
+| 11 | Erro ao gerar boleto no ERP | Lucyna Kushinada | Hanako Arasaka | Software | Resolvido |
+| 12 | Teclado com teclas falhando | Roman Carax | Sem técnico | Hardware | Aberto |
+| 13 | Criar usuário para novo colaborador | Johnny Silverhand | Hanako Arasaka | Acesso | Em andamento |
+| 14 | Outlook não sincroniza | Misty Olszewski | Sem técnico | Software | Aberto |
+
+### P6: quantidade de chamados por técnico
+Inclui quem não tem nenhum chamado.
+
+```sql
+SELECT t.nome, t.nivel, COUNT(c.id) AS total_chamados
+FROM tecnicos t
+LEFT JOIN chamados c ON c.tecnico_id = t.id
+GROUP BY t.id, t.nome, t.nivel
+ORDER BY total_chamados DESC;
+```
+
+| nome | nivel | total_chamados |
+| --- | --- | --- |
+| Rache Bartmoss | N1 | 6 |
+| Arabella Murphy | N1 | 4 |
+| Alt Cunningham | N2 | 3 |
+| Hanako Arasaka | N3 | 3 |
+| Song So Mi | N1 | 0 |
+
+### P11: técnicos que nunca receberam chamado
+O filtro `IS NOT NULL` é necessário: sem ele, a consulta volta vazia.
+
+```sql
+SELECT nome, nivel, ativo
+FROM tecnicos
+WHERE id NOT IN (
+    SELECT tecnico_id
+    FROM chamados
+    WHERE tecnico_id IS NOT NULL
+);
+```
+
+| nome | nivel | ativo |
+| --- | --- | --- |
+| Song So Mi | N1 | 0 |
 
 ## Erros documentados
 O projeto mantém de propósito alguns erros, para mostrar como foram identificados e qual seria a correção.
@@ -70,12 +142,6 @@ O projeto mantém de propósito alguns erros, para mostrar como foram identifica
 | E5 | `02_seed.sql` | Chamado "Antivírus desatualizado" resolvido antes de ser aberto | Tempo de resolução negativo, que distorce a média de Software | Teste DQ1 | Corrigir a data de resolução |
 | E6 | `02_seed.sql` | Chamado "Mouse sem fio sem resposta" resolvido sem data de resolução | Fica de fora do cálculo de tempo médio | Teste DQ2 | Preencher a data de resolução |
 | E7 | `02_seed.sql` | Chamado "Ramal telefônico mudo" em andamento sem técnico | Ninguém é responsável pelo chamado | Teste DQ3 | Atribuir um técnico |
-
-## O que aprendi
-<!-- Escreva com suas palavras. Exemplos de temas:
-     - a diferença entre INNER JOIN e LEFT JOIN, e como um JOIN errado some com dados sem dar erro
-     - por que NOT IN com NULL na lista devolve resultado vazio
-     - por que um teste que falha também é um resultado útil -->
 
 ## Autor
 Rafael Rodrigues - [GitHub](https://github.com/RafaelRiquelmy)

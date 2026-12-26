@@ -37,7 +37,7 @@ SELECT id, nome, email
 FROM usuarios
 WHERE email NOT LIKE '%@%';
 
--- DQ7: setor fora da lista de setores válidos (pega o erro E3)
+-- DQ7: setor fora da lista de setores válidos
 SELECT id, nome, setor
 FROM usuarios
 WHERE setor IS NOT NULL
